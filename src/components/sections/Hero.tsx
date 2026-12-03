@@ -120,9 +120,11 @@ function Hero() {
             <motion.h1
               variants={item}
               className="font-serif font-bold text-white"
-              style={{ fontSize: 'clamp(26px, 5.2vw, 44px)', lineHeight: 1.15, textShadow }}
+              style={{ fontSize: 'clamp(16px, 5.2vw, 30px)', lineHeight: 1.15, textShadow }}
             >
-              Everyone deserves a way back home.
+              {/* Everyone deserves a way back home. */}
+
+              Community sponsored housing & transportation for individuals in recovery, reentry, and transition.
             </motion.h1>
 
             {/* Was --primary-on-dark (a light red) — too low-contrast over a busy

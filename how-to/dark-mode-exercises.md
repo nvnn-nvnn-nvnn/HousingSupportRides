@@ -1,9 +1,10 @@
 # Learning: Build Dark Mode Yourself
 
-> **Status 2026-12-02:** Exercises 1 and 2 are **built** (dark from the system
-> setting, traps A–C fixed; trap C used the `--primary-band` option). See
-> `notes/CHANGELOG.md`. **Still yours: trap E (`color-scheme`)**, then start
-> at **Exercise 3**. Exercises 1–2 stay below as a reference.
+> ✅ **Status 2026-12-03: all 7 exercises built** (by Devan). Dark from the OS
+> setting, a Sun/Moon toggle that overrides it and is remembered, no-flash head
+> script, theme-color, dimmed photos, smooth switch, contrast fixes. How it
+> all fits together: [../notes/dark-mode.md](../notes/dark-mode.md). This page
+> stays as the reference for *how* it was built.
 
 A guided project in 7 exercises.
 You write the code; this page tells you what to aim for, where the traps are
@@ -441,35 +442,35 @@ Pick these off one by one:
 - [x] **Photos.** Bright photos can glare on a dark page. Optional:
       `filter: brightness(0.92)` on content images in dark mode. Not on the
       hero (it already has a scrim).
-- [ ] **Smooth switch (careful).** A short `transition` on
+- [x] **Smooth switch (careful).** A short `transition` on
       `background-color, color` feels nice. Don't use `transition: all` on
       `*`: it makes every hover and animation sluggish.
-- [ ] **Admin pages.** `/admin` uses the same `global.css`, so it goes dark
+- [x] **Admin pages.** `/admin` uses the same `global.css`, so it goes dark
       too. Check the login, Submissions and Admins pages. Keystatic
       (`/keystatic`) has its own styles and is unaffected.
-- [ ] **Contrast.** Body text needs **4.5:1** against its background, large
+- [x] **Contrast.** Body text needs **4.5:1** against its background, large
       headings 3:1. Check with DevTools: inspect a text element, click the
       color swatch, and it shows the ratio. Check: muted text on `--card`,
       `--primary` links on `--background`, the Emergency Notice.
-- [ ] **Givebutter popup.** It's Givebutter's own window. You can't theme it.
+- [x] **Givebutter popup.** It's Givebutter's own window. You can't theme it.
       Make sure that's acceptable, rather than a surprise.
 
 ---
 
 ## Exercise 7: Ship it
 
-- [ ] `npm run build` passes.
-- [ ] Every page checked in **light** (must be unchanged), **dark** (system),
+- [x] `npm run build` passes.
+- [x] Every page checked in **light** (must be unchanged), **dark** (system),
       and **forced dark/light** (button), at 1280px and 390px.
-- [ ] Update the comment at the top of `global.css` (no longer "light-only").
-- [ ] Notes:
+- [x] Update the comment at the top of `global.css` (no longer "light-only").
+- [x] Notes:
   - `notes/CHANGELOG.md`: what you built, which traps you hit, which option
     you chose for trap C and why.
   - `notes/component-responsibilities.md`: the new ThemeToggle in Navbar.
   - `how-to/editing-the-site.md` → colors: "every color now needs a light
     *and* a dark value. Add new tokens in both places."
   - Tick this guide's row in `how-to/README.md` to ✅.
-- [ ] Merge your branch: `git checkout main && git merge dark-mode`, then push.
+- [x] Merge your branch: `git checkout main && git merge dark-mode`, then push.
 
 ---
 

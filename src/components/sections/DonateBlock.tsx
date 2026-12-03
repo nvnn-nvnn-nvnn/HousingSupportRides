@@ -289,7 +289,7 @@ function DonateBlock() {
             data-gb-campaign={GIVEBUTTER_CAMPAIGN_CODE}
             className={cn(
               ctaClass,
-              'cursor-pointer bg-[var(--accent-warm)] text-white hover:brightness-95 hover:shadow-md active:brightness-90',
+              'cursor-pointer bg-[var(--accent-warm)] text-[var(--on-accent)] hover:brightness-95 hover:shadow-md active:brightness-90',
             )}
           >
             <Heart className="h-5 w-5" fill="currentColor" aria-hidden="true" />

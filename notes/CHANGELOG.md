@@ -4,6 +4,51 @@ A running log of notable work. Most recent first. For *why* behind big
 decisions, see [blog-cms-plan.md](./blog-cms-plan.md); for how-tos, see
 [../how-to/](../how-to/).
 
+## 2026-12-03
+
+### Dark mode finished: toggle + polish (Devan built it)
+
+All 7 exercises in `how-to/dark-mode-exercises.md` done. Reference:
+[dark-mode.md](./dark-mode.md).
+
+- **Override:** `:root[data-theme="dark"]` block, and the OS block became
+  `:root:not([data-theme="light"])` so a "light" choice can switch off OS dark.
+- **Head script** (`<script is:inline>` in BaseLayout `<head>`): restores
+  `localStorage.theme` onto `<html>` before paint (no flash).
+- **Navbar toggle:** Sun/Moon, 44px. State starts `null`; `useEffect([])` reads
+  `data-theme`, else `matchMedia`. Click → `data-theme` + `localStorage` +
+  `setTheme`.
+- **theme-color** meta ×2 (light/dark), matching `--nav-bg`.
+- **`--photo-filter`** token + one `main img` rule: photos at 92% in dark.
+- **Traps hit and fixed along the way:** unclosed quotes in the head script;
+  `currentTheme ? 'dark' : 'light'` (any non-empty word is truthy, so always
+  dark) → compare with `===`; `theme && x ? a : b` showed the Moon while
+  `null` (precedence) → brackets; reduced-motion check was inverted
+  (`no-preference` → `transition: none`); `--accent-warm` briefly set to the
+  near-black text color.
+- **Known gaps** (in dark-mode.md): hero gets dimmed (`main img:not(#top img)`
+  would fix), admin pages follow the OS only (no head script there), the
+  address bar follows the OS, not the button.
+
+### Givebutter donations confirmed working
+
+Both values set in `src/lib/content.ts`; the Donate popup opens and works.
+In dark mode the popup stays light (it's Givebutter's own window and can't be
+themed). Accepted: payment popups normally look like the payment provider.
+
+### Contrast fix: Donate/orange buttons
+
+- White text on the orange `--accent-warm` was **2.81:1** (fails WCAG 4.5:1,
+  even the 3:1 large-text rule). New token `--on-accent: hsl(20, 30%, 8%)`
+  (near-black brown, **6.55:1**) in the light `:root` only, so it stays dark
+  in both themes. Applied to every orange button: `Button.tsx` primary variant,
+  DonateBlock, Newsletter, contact, transparency, volunteer, volunteer/apply.
+- Dark mode: `--primary-band` brightened to `hsl(359, 70%, 35%)` (both dark
+  blocks) so maroon bands stand out from the dark page (1.71 → 2.11:1). White
+  text on it is still 8.39:1.
+- Also added: smooth theme switch (`transition` on background-color, color,
+  border-color for `*`, inside `prefers-reduced-motion: no-preference`).
+
 ## 2026-12-02
 
 ### Dark mode (follows the visitor's system setting)

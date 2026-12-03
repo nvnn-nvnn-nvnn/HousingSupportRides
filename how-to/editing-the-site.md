@@ -37,12 +37,17 @@ defines every color token (ivory / maroon / orange) and the fonts. Change a valu
 there and it updates everywhere, because components reference the tokens (e.g.
 `var(--primary)`), not hardcoded hexes.
 
-**Every color has a light and a dark value.** The dark values live in the
-`@media (prefers-color-scheme: dark)` block right after `:root`. When you add
-or change a token, update both blocks (or leave it out of the dark block on
-purpose). Use `--primary` for maroon *text* and `--primary-band` for solid
-maroon *backgrounds* with white text: in dark mode `--primary` turns light.
-Avoid hard-coded colors like `#e5e5e5` in components: they won't switch.
+**Every color has a light and a dark value.** The light values are in `:root`.
+The dark values are in **two** blocks right after it: the
+`@media (prefers-color-scheme: dark)` one (OS is dark) and
+`:root[data-theme="dark"]` (the visitor clicked the toggle). When you add or
+change a token that differs in dark, update `:root` **and both dark blocks**
+(or leave it out of the dark blocks on purpose, like `--on-accent`). Use
+`--primary` for maroon *text* and `--primary-band` for solid maroon
+*backgrounds* with white text: in dark mode `--primary` turns light. Text on
+the orange buttons uses `--on-accent`, not white (contrast). Avoid hard-coded
+colors like `#e5e5e5` in components: they won't switch. Full picture:
+[../notes/dark-mode.md](../notes/dark-mode.md).
 
 ## Add a landing-page section
 1. Create a React component in `src/components/sections/YourSection.tsx`

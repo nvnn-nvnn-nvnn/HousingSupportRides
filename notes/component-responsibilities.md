@@ -9,7 +9,7 @@
 
 | File | Responsibility |
 | --- | --- |
-| `layout/Navbar.tsx` | Sticky bar, `h-[88px] md:h-[100px]` (was a flat 76px until 2026-09-22, when the logo grew to `h-16 md:h-20`). ⚠️ **That height is duplicated in three places** — the header, the mobile-menu header row, and `scroll-padding-top` in `global.css`. Change one, change all three, or anchor links land behind the bar. Gains a border + blur after 8px scroll. Desktop center links; mobile shows mark + Donate pill + hamburger → full-screen ivory overlay (locks body scroll). |
+| `layout/Navbar.tsx` | Sticky bar, `h-[88px] md:h-[100px]` (was a flat 76px until 2026-09-22, when the logo grew to `h-16 md:h-20`). ⚠️ **That height is duplicated in three places** — the header, the mobile-menu header row, and `scroll-padding-top` in `global.css`. Change one, change all three, or anchor links land behind the bar. Gains a border + blur after 8px scroll. Desktop center links; mobile shows mark + Donate pill + hamburger → full-screen ivory overlay (locks body scroll). **Theme toggle** (2026-12-03): Sun/Moon button, 44px, always visible. `theme` state starts `null`; a `useEffect([])` reads `<html>`'s `data-theme` (else `matchMedia`); click sets `data-theme` + `localStorage`. See [dark-mode.md](./dark-mode.md). |
 | `layout/Footer.tsx` | Deep slate-teal, 4 columns (brand/programs/get-involved/contact), legal strip with EIN + © + an orange **Report a pollution incident** link. |
 
 ## Common

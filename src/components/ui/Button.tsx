@@ -14,7 +14,7 @@ const base =
 const variants: Record<Variant, string> = {
   // Warm orange donate / primary action
   primary:
-    'bg-[var(--accent-warm)] text-white shadow-sm hover:brightness-95 hover:shadow-md active:brightness-90',
+    'bg-[var(--accent-warm)] text-[var(--on-accent)] shadow-sm hover:brightness-95 hover:shadow-md active:brightness-90',
   // Teal outline on ivory
   outline:
     'border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--accent-soft)]',

@@ -28,6 +28,7 @@ Start here, then read the companion docs:
 | --- | --- |
 | [admin-system.md](./admin-system.md) | How admin sign-in works end to end — sessions, the middleware gate, where submissions go, and the security upgrade |
 | [gallery-pipeline.md](./gallery-pipeline.md) | How a gallery photo gets to the lightbox (⚠️ partly out of date: photos are now Keystatic albums, one section per album; current version in [../how-to/gallery-editor.md](../how-to/gallery-editor.md)) |
+| [dark-mode.md](./dark-mode.md) | How dark mode works: OS setting + the toggle, the three CSS blocks, the head script, known gaps |
 | [mission-and-programs.md](./mission-and-programs.md) | **The official program description, verbatim** — source of truth for every mission/program claim on the site |
 | [folder-structure.md](./folder-structure.md) | Where every file lives and why |
 | [component-responsibilities.md](./component-responsibilities.md) | What each section/component does |

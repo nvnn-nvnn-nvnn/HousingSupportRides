@@ -57,7 +57,7 @@ function Newsletter() {
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[var(--accent-warm)] px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:brightness-95 active:brightness-90"
+                  className="rounded-full bg-[var(--accent-warm)] px-7 py-3.5 font-semibold text-[var(--on-accent)] transition-all duration-200 hover:brightness-95 active:brightness-90"
                 >
                   Subscribe
                 </button>

@@ -124,7 +124,7 @@ function Navbar() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 h-[88px] md:h-[100px] w-full transition-shadow',
+          'sticky top-0 z-40 h-[88px] md:h-[100px] w-full transition-[box-shadow,background-color]',
           scrolled
             ? 'border-b border-[var(--border)] bg-[var(--nav-bg)]/80 backdrop-blur-md'
             : 'border-b border-transparent bg-[var(--nav-bg)]',

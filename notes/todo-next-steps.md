@@ -13,7 +13,7 @@
 > 2. 🚨 Invented numbers stated as fact: `IMPACT_STATS`, `BUDGET_SEGMENTS`,
 >    two `// CONFIRM` FAQ answers, 501(c)(3)/EIN claim (§ 5).
 > 3. Spam protection on the forms (punch list #4).
-> 4. Donations: Givebutter, or switch to Zeffy (punch list #2).
+> 4. ~~Donations: Givebutter, or switch to Zeffy (punch list #2).~~ ✅ Givebutter working (2026-12-03).
 > 5. Privacy Policy + transparency links that go to `#` (§ 4).
 > 6. 29 gallery photos with placeholder alt text (punch list #7).
 > 7. Hero `cover.jpg` is 2 MB (§ 1). Then: Mileage claim, mosaic captions,
@@ -26,7 +26,10 @@ gave:
 1. ✅ **Domain** — done. Live at `https://www.housingsupportrides.org` (bare
    domain redirects to `www`), and `site` in `astro.config.mjs` matches
    (2026-11-18). `BETTER_AUTH_URL` in Vercel must be this same `www` address.
-2. **Givebutter** ⚠️ — setup is proving painful (2026-09-19). Still needs
+2. ✅ **Givebutter** — working (confirmed 2026-12-03). Both values are set in
+   `src/lib/content.ts`. The popup stays light in dark mode (Givebutter's own
+   window, can't be themed); accepted as normal.
+   *History:* setup was painful (2026-09-19); needed
    `GIVEBUTTER_ACCOUNT_ID` + `GIVEBUTTER_CAMPAIGN_CODE` in `src/lib/content.ts`.
    See [../how-to/deploying.md](../how-to/deploying.md) → "Connecting Givebutter."
    **Not load-bearing** — both values are empty-gated, so the site builds and

@@ -3,9 +3,13 @@
 /*
  * Housing Support Rides — design system
  * Warm ivory + brand maroon, humanist type.
- * Light palette below; dark values follow the visitor's OS setting via the
- * prefers-color-scheme block after it. Every new color token needs a value in
- * BOTH blocks (or a deliberate reason to stay the same in dark).
+ * Light palette in :root below. Dark values live in TWO blocks after it:
+ *   - @media (prefers-color-scheme: dark) :root:not([data-theme="light"])
+ *       → the OS is dark, and the visitor hasn't forced light
+ *   - :root[data-theme="dark"] → the visitor forced dark with the navbar toggle
+ * A token that differs in dark needs its dark value in BOTH blocks (keep them
+ * identical). A token that's the same in both themes goes in :root only.
+ * How it all works: notes/dark-mode.md.
  */
 
 :root {
@@ -20,7 +24,7 @@
   --muted-foreground: hsl(0, 6%, 45%);
   --border: hsl(38, 18%, 86%);
   --card: hsl(40, 40%, 95%);
-  --accent-warm: hsl(24, 82%, 56%);       /* donate / urgency accent */
+  --accent-warm: hsl(24, 82%, 56%);       /* donate / urgency accent. Text on it: --on-accent */
   --accent-soft: hsl(18, 30%, 90%);       /* pale warm sand wash */
 
   /* Single-job tokens, so they can differ from the text/brand colors in dark.
@@ -31,6 +35,10 @@
      --footer-*: the footer used to borrow --foreground as its background,
        which turns near-white in dark. */
   --primary-band: hsl(359, 73%, 29%);
+  /* Text ON the orange Donate button (--accent-warm). White on that orange is
+     only 2.81:1 (fails); this near-black brown is 6.55:1. Fixed value, NOT
+     var(--foreground), which turns light in dark mode. Same in both themes. */
+  --on-accent: hsl(20, 30%, 8%);
   --nav-bg: hsl(0, 0%, 90%);              /* #e5e5e5 */
   --footer-bg: hsl(0, 10%, 15%);
   --footer-foreground: hsl(42, 40%, 92%);
@@ -56,9 +64,12 @@
     --nav-bg: hsl(0, 6%, 13%);
     --footer-bg: hsl(0, 10%, 7%);
     --photo-filter: brightness(0.92);
-    
+    /* Brighter maroon so the Donate/Newsletter bands don't sink into the dark
+       page (1.71:1 → 2.11:1). White text on it is still 8.39:1. */
+    --primary-band: hsl(359, 70%, 35%);
+
     /* Unchanged on purpose: --primary-foreground (ivory text on maroon bands),
-       --primary-band, --accent-warm, --footer-foreground. */
+       --accent-warm, --on-accent, --footer-foreground. */
   }
 
 
@@ -83,12 +94,11 @@
   --nav-bg: hsl(0, 6%, 13%);
   --footer-bg: hsl(0, 10%, 7%);
   --photo-filter: brightness(0.92);
-
-
+  --primary-band: hsl(359, 70%, 35%);   /* keep in sync with the system-dark block */
 }
 
 
-main img {
+main img:not(#top img) {
 
   filter: var(--photo-filter);
 
@@ -136,6 +146,14 @@ main img {
   * {
     box-sizing: border-box;
     border-color: var(--border);
+
+    /* Smooth theme switch: fade only the 3 properties the theme tokens feed.
+       Never `transition: all` here, or every hover/animation gets sluggish.
+       Inside no-preference = only for people who haven't asked for less motion.
+       In @layer base, so Tailwind's own transition-* classes still win. */
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+    }
   }
 
   html {
@@ -152,6 +170,13 @@ main img {
       scroll-padding-top: 100px;
     }
   }
+
+
+
+
+
+
+
 
   body {
     margin: 0;

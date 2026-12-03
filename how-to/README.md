@@ -57,12 +57,12 @@ use. Check here before following one and wondering why you can't find the code.
 | [deploying.md](./deploying.md) | ✅ Site is live at `www.housingsupportrides.org` (domain connected, checked 2026-11-18). Admin sign-in still needs Phase 1 of [admin-launch-checklist.md](./admin-launch-checklist.md) |
 | [newsletter.md](./newsletter.md) | ❌ **Not wired.** `Newsletter.tsx` shows a *false* confirmation and discards the address — see the guide's Step 3 |
 | [form-spam-protection.md](./form-spam-protection.md) | ❌ Not built. Forms are live and unprotected |
-| [givebutter.md](./givebutter.md) | ⚠️ Code is built and waiting &mdash; just needs the two values pasted in |
+| [givebutter.md](./givebutter.md) | ✅ Live and working (confirmed 2026-12-03) |
 | [hero-carousel.md](./hero-carousel.md) | ✅ Built and working (2026-11-09) |
 | [support-section.md](./support-section.md) | ✅ Built and working (2026-11-12) |
 | [moments-section.md](./moments-section.md) | ✅ Built and working (2026-11-16) |
 | [gallery-editor.md](./gallery-editor.md) | ✅ Built and working (2026-12-02) |
-| [dark-mode-exercises.md](./dark-mode-exercises.md) | 🔄 Exercises 1–2 built (2026-12-02: dark from the system setting). 📘 Exercises 3–7 (toggle): you build them |
+| [dark-mode-exercises.md](./dark-mode-exercises.md) | ✅ All 7 built (2026-12-03): OS dark + toggle. How it works: [../notes/dark-mode.md](../notes/dark-mode.md) |
 | [post-lightbox-exercises.md](./post-lightbox-exercises.md) | 📘 Learning project. Not built: you build it |
 | [gallery-album-pages-exercises.md](./gallery-album-pages-exercises.md) | 📘 Learning project. Not built: you build it |
 | [forms-and-admin-routes.md](./forms-and-admin-routes.md) | 📘 Worked examples. Not built: the partner form and CSV export don't exist yet |
