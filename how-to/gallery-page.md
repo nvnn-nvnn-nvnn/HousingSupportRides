@@ -1,5 +1,11 @@
 # Building the Gallery Page
 
+> ⚠️ **Partly out of date (2026-12-02).** Photos no longer come from
+> `GALLERY_IMAGES` in `content.ts` + `import.meta.glob`. They're albums edited
+> in Keystatic. **To add photos, see [gallery-editor.md](./gallery-editor.md).**
+> The **Highlights/Archive split is gone too**: each album is now its own
+> section on the page. The lightbox below is unchanged.
+
 Goal: `/gallery` split into **Highlights** (recent) and **Archive** (older),
 each photo with a blurb, click-to-enlarge lightbox, scroll-reveal, responsive.
 

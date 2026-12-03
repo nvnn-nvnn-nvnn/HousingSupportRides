@@ -18,7 +18,11 @@ The fast lookup. Find your question, follow the link.
 | Change the homepage photo mosaic, a page-header photo, or a card photo | [moments-section.md](./moments-section.md) |
 | Shrink / crop a photo for the site | [moments-section.md → Step 1](./moments-section.md#step-1-prepare-a-photo-always) (`npm run img`) |
 | Save a new form to the admin dashboard / add an admin API route | [forms-and-admin-routes.md](./forms-and-admin-routes.md) |
+| Add photos to the gallery (editor, or a whole folder at once) | [gallery-editor.md](./gallery-editor.md) |
+| Add a page to the admin dashboard (e.g. a Links page) | [admin-new-page.md](./admin-new-page.md) |
+| Build the whole admin system again, from scratch (the map) | [admin-from-scratch.md](./admin-from-scratch.md) |
 | Learn to build dark mode myself | [dark-mode-exercises.md](./dark-mode-exercises.md) |
+| Learn to give each gallery album its own page | [gallery-album-pages-exercises.md](./gallery-album-pages-exercises.md) |
 | Learn to make blog photos click-to-enlarge | [post-lightbox-exercises.md](./post-lightbox-exercises.md) |
 | Learn to build a slideshow somewhere else | [slideshow-exercises.md](./slideshow-exercises.md) |
 | Collect email addresses / send a newsletter | [newsletter.md](./newsletter.md) |
@@ -57,8 +61,10 @@ use. Check here before following one and wondering why you can't find the code.
 | [hero-carousel.md](./hero-carousel.md) | ✅ Built and working (2026-11-09) |
 | [support-section.md](./support-section.md) | ✅ Built and working (2026-11-12) |
 | [moments-section.md](./moments-section.md) | ✅ Built and working (2026-11-16) |
-| [dark-mode-exercises.md](./dark-mode-exercises.md) | 📘 Learning project. Not built: you build it |
+| [gallery-editor.md](./gallery-editor.md) | ✅ Built and working (2026-12-02) |
+| [dark-mode-exercises.md](./dark-mode-exercises.md) | 🔄 Exercises 1–2 built (2026-12-02: dark from the system setting). 📘 Exercises 3–7 (toggle): you build them |
 | [post-lightbox-exercises.md](./post-lightbox-exercises.md) | 📘 Learning project. Not built: you build it |
+| [gallery-album-pages-exercises.md](./gallery-album-pages-exercises.md) | 📘 Learning project. Not built: you build it |
 | [forms-and-admin-routes.md](./forms-and-admin-routes.md) | 📘 Worked examples. Not built: the partner form and CSV export don't exist yet |
 | [slideshow-exercises.md](./slideshow-exercises.md) | 📘 Practice exercises. Nothing in them is built yet, by design |
 | [admin-dashboard.md](./admin-dashboard.md) | ⚠️ Built and tested locally — **needs a Turso database + 4 Vercel env vars** before it works in production |
@@ -82,7 +88,7 @@ everything the other three can do.
 | Guide | Covers |
 | --- | --- |
 | [images.md](./images.md) | Adding photos and getting them optimized. **The prerequisite.** |
-| [gallery-page.md](./gallery-page.md) | The gallery: Highlights/Archive split, lightbox, scroll-reveal |
+| [gallery-page.md](./gallery-page.md) | The gallery page and lightbox (partly out of date: photos and sections now come from [gallery-editor.md](./gallery-editor.md)) |
 | [lightbox-navigation.md](./lightbox-navigation.md) | ← / → navigation between photos in the lightbox |
 | [hero-carousel.md](./hero-carousel.md) | The homepage slideshow: adding photos, how the code works, gotchas |
 | [support-section.md](./support-section.md) | The Support Us block: photo slideshow beside the Donate button, mobile layout |
@@ -98,6 +104,7 @@ them is built yet, by design. You build it.
 | Project | You'll learn | Level |
 | --- | --- | --- |
 | [dark-mode-exercises.md](./dark-mode-exercises.md) | CSS design tokens, `prefers-color-scheme`, a no-flash `<head>` script, a React toggle without hydration bugs, contrast checking. 7 exercises | Beginner → intermediate |
+| [gallery-album-pages-exercises.md](./gallery-album-pages-exercises.md) | Dynamic routes (`[slug].astro`) + `getStaticPaths`, moving shared code into a component and a helper. One page per gallery album. 4 exercises + stretch | Beginner → intermediate |
 | [post-lightbox-exercises.md](./post-lightbox-exercises.md) | `<dialog>` + `showModal()`, finding admin-written content with `querySelectorAll`, keyboard accessibility, wrap-around prev/next. 4 exercises + 1 stretch | Beginner |
 | [forms-and-admin-routes.md](./forms-and-admin-routes.md) | Store a new form ("Partner With Us") in the admin dashboard; build an admin-only API route (download submissions as CSV); the security checklist for any admin route. 2 worked examples + 3 exercises | Intermediate |
 | [slideshow-exercises.md](./slideshow-exercises.md) | React state + effects, timers, accessibility for moving content. 6 exercises | Beginner → intermediate |

@@ -25,4 +25,38 @@ const journal = defineCollection({
   }),
 })
 
-export const collections = { journal }
+/**
+ * The `gallery` collection = the photo albums on /gallery.
+ * One YAML file per album in src/content/gallery/, edited in Keystatic
+ * ("Gallery" in the sidebar) or created in bulk with `npm run gallery:add`.
+ * Photos live in src/assets/img/gallery/<album>/photos/<n>/image.<ext>.
+ *
+ * `image()` turns the relative path Keystatic writes into a real image Astro
+ * can resize and convert to WebP, the same optimization the gallery always had.
+ * A path pointing at a missing file fails the build loudly, on purpose.
+ *
+ * Field names here MUST match the `gallery` collection in keystatic.config.tsx.
+ */
+const gallery = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/gallery' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      description: z.string().default(''),
+      photos: z
+        .array(
+          z.object({
+            image: image(),
+            // Empty is allowed so a bulk import still builds; the page then
+            // falls back to "<album title>, photo N". The editor asks for it.
+            alt: z.string().default(''),
+            title: z.string().default(''),
+            caption: z.string().default(''),
+          }),
+        )
+        .default([]),
+    }),
+})
+
+export const collections = { journal, gallery }

@@ -126,7 +126,7 @@ function SupportSlideshow() {
 
 function DonateBlock() {
   return (
-    <section id="donate" className="overflow-hidden bg-[var(--primary)] py-16 text-[var(--primary-foreground)] md:py-24">
+    <section id="donate" className="overflow-hidden bg-[var(--primary-band)] py-16 text-[var(--primary-foreground)] md:py-24">
       {/* One column (photos on top) until lg:, then photos left / text right. */}
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 md:px-16 lg:grid-cols-2 lg:gap-16">
         <SupportSlideshow />

@@ -46,6 +46,40 @@ Three things to take from that picture:
 
 ---
 
+## The admin pages (as of 2026-12-02)
+
+| Page | What it's for | File |
+| --- | --- | --- |
+| `/admin` | Dashboard: quick-action buttons, message counts, 5 most recent | `src/pages/admin/index.astro` |
+| `/admin/submissions` | Read and delete contact and volunteer messages | `submissions.astro` |
+| `/admin/users` | Add or remove admins, set passwords, sign out everywhere | `users.astro` |
+| `/admin/links` | Every service behind the site, one card each | `links.astro` |
+| `/admin/accounts` | Who owns each service, plan, renewal date; **critical** tag | `accounts.astro` |
+| `/admin/help` | Everyday tasks step by step + "If something goes wrong" table | `help.astro` |
+| `/admin/login` | Sign-in (the only one that's public) | `login.astro` |
+
+**Facts worth knowing:**
+- **Links, Accounts and Help are plain lists.** Their content is an array at the
+  top of each file (`links`, `accounts`, `tasks`, `problems`). To change the
+  page, edit the array; the HTML below loops over it with `.map()`.
+- **Editor links switch automatically.** `import.meta.env.DEV ? '/keystatic' :
+  '/keystatic/branch/main'`. Live, Keystatic Cloud only deep-links (e.g. straight
+  to "new post") with `/branch/main/` in the address; on your computer the
+  editor saves files locally and has no branch.
+- **No passwords on these pages, ever.** Anyone signed in can see them, and the
+  files are on GitHub (and stay in git history even if deleted). Logins live
+  in a shared password manager (Bitwarden or 1Password); the pages only say
+  where.
+- **Owners:** Squarespace and Givebutter → Johnathan; Vercel, GitHub, Turso,
+  Keystatic Cloud and Web3Forms → Devan. **Still to fill in:** the Vercel plan
+  and the domain renewal date (shown in amber as "Fill in").
+- **Not built:** an unread-messages badge. Needs a "read" column on the
+  `submission` table first (an `ALTER TABLE`, see "If you need to change
+  something" below).
+- **Adding another page:** [how-to/admin-new-page.md](../how-to/admin-new-page.md).
+
+---
+
 ## Plain-English answers (questions that came up, 2026-11-18 to 11-24)
 
 Quick answers first. The walkthroughs below have the detail.
@@ -92,7 +126,7 @@ proves who you are. Nobody can sign themselves up. See Walkthrough 4.
 
 | Guards (admin needed) | Lets through (on purpose) |
 | --- | --- |
-| `/admin`, `/admin/submissions`, `/admin/users` | `/admin/login`: you must reach it before signing in |
+| Every `/admin/…` page (dashboard, submissions, users, links, accounts, help) | `/admin/login`: you must reach it before signing in |
 | `/api/admin/…` (e.g. delete a message) | `/api/auth/…`: the sign-in endpoint itself |
 | `/keystatic`, `/api/keystatic` (blog editor) | `/api/submissions`: public forms save copies here |
 | | All public pages: they're files, so the middleware never runs |
@@ -210,6 +244,20 @@ forged, and salts the form senders' `ipHash`. Make it with
 `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`,
 put the same value in Vercel and (temporarily) `.env`, and make it once.
 Changing it signs everyone out.
+
+**Can I use the live (Turso) database on my computer instead of `local.db`? (2026-12-02)**
+Yes. Fill in `.env` and restart `npm run dev`:
+
+| Key | Value |
+| --- | --- |
+| `DATABASE_URL` / `DATABASE_AUTH_TOKEN` | the Turso URL and token |
+| `BETTER_AUTH_SECRET` | the same secret as in Vercel |
+| `BETTER_AUTH_URL` | **`http://localhost:4321`**, not the live address: sign-in only works from the address written here |
+
+Then sign in at `localhost:4321/admin` with your **live** account. Be aware:
+deleting messages or admins is **real**; test form sends appear in the live
+Submissions; Keystatic still saves blog/gallery edits as **local files** until
+you push. Comment the lines out with `#` (and restart) to go back to `local.db`.
 
 **How does the editor work? What does the `body: fields.mdx({…})` block do? (2026-11-25)**
 Keystatic reads the `schema` in `keystatic.config.tsx` and **builds the form
@@ -739,7 +787,7 @@ Once there is data, it also has to be exported and re-imported.
 
 | You want to… | Change | Watch out for |
 | --- | --- | --- |
-| Add an admin page | New file in `src/pages/admin/` | **Must** have `export const prerender = false`. Then run the `find` check above. |
+| Add an admin page | New file in `src/pages/admin/`, plus a `nav` line and `active` name in `AdminLayout.astro`. Steps: [how-to/admin-new-page.md](../how-to/admin-new-page.md) | **Must** have `export const prerender = false`. Then run the `find` check above. |
 | Add an admin API route | New file under `src/pages/api/admin/` | Check `locals.user?.role === 'admin'` inside the route too. |
 | Store another form | Add it to `STORED_FORMS` in `core.ts`, pass `storeAs` in the page | Think about who should read it first. |
 | Change how long sign-ins last | `session.expiresIn` in `core.ts` | — |

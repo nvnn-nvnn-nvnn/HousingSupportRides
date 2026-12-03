@@ -4,6 +4,118 @@ A running log of notable work. Most recent first. For *why* behind big
 decisions, see [blog-cms-plan.md](./blog-cms-plan.md); for how-tos, see
 [../how-to/](../how-to/).
 
+## 2026-12-02
+
+### Dark mode (follows the visitor's system setting)
+
+Exercises 1 and 2 of [dark-mode-exercises.md](../how-to/dark-mode-exercises.md).
+Devan started the dark block; Claude finished it on request. No toggle yet
+(Exercises 3–5 are still open as a learning project).
+
+- **Reverses "Light-only palette (committed)".** `global.css` now has a
+  `@media (prefers-color-scheme: dark)` block after `:root` that overrides only
+  the tokens that change: `--background`, `--foreground`, `--card`,
+  `--muted-foreground`, `--border`, `--accent-soft`, `--primary`, `--nav-bg`,
+  `--footer-bg`. Values are the guide's starter palette.
+- **`color-scheme` left as Devan drafted it (trap E, Devan is reworking it):**
+  `color-scheme: light` on `html` (in `@layer base`) plus
+  `color-scheme: light dark` inside the dark block.
+- **Trap C, maroon used two ways:** chose the guide's recommended option. In dark,
+  `--primary` becomes `var(--primary-on-dark)` (lightened, ~7:1) so maroon
+  *text* stays readable. New **`--primary-band`** (literal maroon, never
+  overridden) for solid maroon *surfaces* with white text: Donate and Newsletter
+  bands, LeadershipCard avatar, GalleryGrid empty tile, FormResult check icon,
+  MediaPlaceholder, recovery-meetings button, apply-form step badge, and the
+  admin buttons/tabs (AdminLayout, index, help, login, submissions, users).
+  Decorative dots and lines (ImpactCounters, what-we-do) stay on `--primary`.
+- **Trap A, footer:** new `--footer-bg` / `--footer-foreground`. The footer
+  no longer borrows `--foreground` as its background.
+- **Trap B, navbar:** new `--nav-bg` replaces the three hard-coded `#e5e5e5`
+  (bar, scrolled bar, mobile menu). Menu-button hover is now
+  `bg-[var(--foreground)]/5` instead of `bg-black/5`, so it shows in dark.
+- Fixed in the first draft: dark `--foreground` was near-black (dark on dark),
+  `--background` had no dark value, and `--primary-foreground` was darkened
+  (would have put dark text on the maroon bands).
+- **Light mode unchanged:** every new token's light value equals the color it
+  replaced.
+- Not done: `--rb-teal` is still mapped but undefined (trap H); no
+  `theme-color` meta; photo dimming. Checked: `npm run build` passes. Not yet
+  walked page by page in a browser.
+
+### Gallery: one section per album
+
+Asked for: "each gallery requires a dedicated folder", e.g. one for archive
+photos, one for others.
+
+- Each album already had its own photo folder
+  (`src/assets/img/gallery/<album>/`). What changed is the page:
+  `src/pages/gallery.astro` now shows **one section per album** (title, date,
+  photo count, description, grid), newest first, instead of flattening every
+  photo into Highlights (first 6) / Archive (rest).
+- So "Archive", "Events 2026" etc. are just albums. The album **date** decides
+  the order; give an Archive album an old date to keep it last.
+- Albums with 7+ photos use the denser 4-across grid. Empty albums are hidden.
+  Each section has an `id` (the album slug), so `/gallery#recovery-highlights-2026`
+  links straight to it.
+- Removed `HIGHLIGHT_COUNT` from `content.ts`. The lightbox still steps through
+  every photo on the page, album after album.
+- Checked: build passes, 32 tiles across the 2 albums, 0 missing files.
+
+### Admin: Links, Accounts, Help pages + Dashboard quick actions
+
+- **`/admin/links`** (Devan built it): every service behind the site, one card each.
+- **`/admin/accounts`**: who owns each service, plan, renewal date; "critical"
+  marks the ones that take the site down if they lapse. Owner emails and the
+  domain renewal date are marked **Fill in**.
+- **`/admin/help`**: step-by-step everyday tasks with "Go" buttons, plus an
+  "If something goes wrong" table.
+- **Dashboard**: quick-action buttons (Write a post, Add gallery photos, Read
+  messages, Help). Fixed the outdated "asks for a GitHub login" text.
+- Editor links use `/keystatic/...` in dev and `/keystatic/branch/main/...` live
+  (`import.meta.env.DEV`), because Keystatic Cloud only deep-links with the branch.
+- No passwords on any admin page, by design: they live in a shared password manager.
+- How to add another: [how-to/admin-new-page.md](../how-to/admin-new-page.md).
+
+### Gallery moved into the editor
+
+Requested ASAP (lots of photos to add), so built rather than left as a
+learning project.
+
+- **Keystatic "Gallery" collection** (`keystatic.config.tsx`): one entry per
+  album (title, date, description) with a list of photos (upload, required alt
+  text, optional title + caption). Photos save into `src/assets/img/gallery/`
+  (SETTING 3), so Astro still optimizes them: admins can upload phone photos.
+- **`gallery` content collection** (`src/content.config.ts`): YAML albums,
+  `image()` resolves each photo.
+- **`src/pages/gallery.astro`** reads albums (newest first) and flattens them;
+  page looks the same. `GALLERY_IMAGES` removed from `content.ts` (the
+  `GalleryPhoto` type stays for `GalleryGrid`).
+- **32 existing photos moved** into Keystatic's layout
+  (`<album>/photos/<n>/image.jpg`) as two albums: *Picnic and Recovery
+  Celebration* (Sept 5, 1 photo) and *Recovery Highlights* (Sept 20, 31
+  photos). Same order on the page; 3 reviewed descriptions kept; the 29
+  placeholders now have empty alt (page falls back to "Recovery Highlights,
+  photo N") and can be fixed in the editor.
+- **Bulk import:** `npm run gallery:add -- <folder> "Album" YYYY-MM-DD`
+  (`scripts/gallery-add.mjs`): rotates, shrinks to ≤2400px, writes the album.
+  Same title again = append. HEIC skipped.
+- Checked: build passes, 32 tiles on `/gallery`, none missing; bulk import
+  tested on 2 photos (then removed). **Not yet checked by hand in the editor
+  UI**: open `/keystatic` → Gallery once to confirm albums load with photos.
+- Guide: `how-to/gallery-editor.md`. `gallery-page.md` marked partly out of date.
+
+## 2026-11-26
+
+- New `notes/organization-summary-for-grants.md`: organization summary for
+  grant research (programs, values, unconfirmed items, matching grant areas,
+  what to gather). Linked from notes/README.md.
+- New `how-to/admin-from-scratch.md`: the whole admin process in order
+  (build the code A1–A10, live setup, Keystatic Cloud, hand-over), pointing
+  to the detailed guide for each phase. Linked from how-to/README.md.
+- `.env.example`: `BETTER_AUTH_URL` example corrected to the `www` address.
+- `notes/todo-next-steps.md`: priority order after the admin launch added at
+  the top; admin + Keystatic Cloud marked live.
+
 ## 2026-11-25
 
 - `notes/admin-system.md` → plain-English answers: **"How does the editor

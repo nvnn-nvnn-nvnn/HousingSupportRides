@@ -1,6 +1,11 @@
 # Learning: Build Dark Mode Yourself
 
-A guided project in 7 exercises. **Nothing here is built yet. That's the point.**
+> **Status 2026-12-02:** Exercises 1 and 2 are **built** (dark from the system
+> setting, traps A–C fixed; trap C used the `--primary-band` option). See
+> `notes/CHANGELOG.md`. **Still yours: trap E (`color-scheme`)**, then start
+> at **Exercise 3**. Exercises 1–2 stay below as a reference.
+
+A guided project in 7 exercises.
 You write the code; this page tells you what to aim for, where the traps are
 in *this* codebase, and how to check you got it right.
 
@@ -430,10 +435,10 @@ function ThemeToggle() {
 
 Pick these off one by one:
 
-- [ ] **Browser chrome color.** Phones tint the address bar from
+- [x] **Browser chrome color.** Phones tint the address bar from
       `<meta name="theme-color">`. Add two to `BaseLayout.astro`, one with
       `media="(prefers-color-scheme: dark)"`.
-- [ ] **Photos.** Bright photos can glare on a dark page. Optional:
+- [x] **Photos.** Bright photos can glare on a dark page. Optional:
       `filter: brightness(0.92)` on content images in dark mode. Not on the
       hero (it already has a scrim).
 - [ ] **Smooth switch (careful).** A short `transition` on

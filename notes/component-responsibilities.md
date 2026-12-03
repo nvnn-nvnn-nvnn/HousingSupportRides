@@ -43,7 +43,7 @@
 | Component | Used by | Job | Worth knowing |
 | --- | --- | --- | --- |
 | `PageHeader.astro` | every non-landing page | Shared eyebrow + title + lead band. | Keeps the standalone pages visually consistent with the landing sections. |
-| `GalleryGrid.astro` | `/gallery` (twice: Highlights, then Archive) | Renders a list of resolved photos as clickable tiles that feed the lightbox. | `dense` prop gives the Archive tighter tiles. `<Image>` sets `width`/`height` explicitly — with only `widths`, the plain `src` fallback renders at the **source** size (~4000px). A photo whose file is missing renders a visible "Missing: …" tile instead of failing the build. |
+| `GalleryGrid.astro` | `/gallery` (once per album) | Renders a list of resolved photos as clickable tiles that feed the lightbox. | `dense` prop (albums with 7+ photos) gives tighter 4-across tiles. `<Image>` sets `width`/`height` explicitly — with only `widths`, the plain `src` fallback renders at the **source** size (~4000px). A photo whose file is missing renders a visible "Missing: …" tile instead of failing the build. |
 
 `/gallery` itself does the data work in frontmatter (glob resolution, date
 sort, the second larger render for the lightbox) and owns the `<dialog>` +

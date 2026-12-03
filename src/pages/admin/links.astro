@@ -1,0 +1,67 @@
+---
+
+import AdminLayout from '../../layouts/AdminLayout.astro'
+
+export const prerender = false
+
+
+const links = [
+
+    { name: 'GitHub', href: 'https://github.com/nvnn-nvnn-nvnn/HousingSupportRides', what: 'Housing Support Rides Source Code Repository | Hosted by Devan Lee | Every commit, change, & edit commited to the source code is saved here in this repository.' },
+    { name: 'Vercel', href: 'https://vercel.com/dashboard', what: 'Hosting. Deploys, settings (env vars), domain. | Responsible for hosting the site on the internet, domain, and env variables to keep the site running.' },
+    { name: 'Keystatic Cloud', href: 'https://keystatic.cloud', what: 'Who can edit posts and the gallery. Invite people here. | Responsible for team collaboration within the site, can grant permissions to whoever. Current grantees are Devan Lee, Kong Vang, Johnathan' },
+    { name: 'Turso', href: 'https://app.turso.tech', what: 'The database: admin accounts and form messages. | Responsible for maintaining the site database for accounts, users, information, sent documents archived within the site from the contact page. | Contact Devan Lee directly if changes required' },
+    { name: 'Givebutter', href: 'https://givebutter.com', what: 'Donations. | Responsible for handling of funds, and site donations. Contact Johnathan to get information pertaining to this.' },
+    { name: 'Web3Forms', href: 'https://web3forms.com', what: 'Delivers the contact and volunteer forms by email. | Contact Devan Lee' },
+    { name: 'Squarespace Domains', href: 'https://account.squarespace.com/domains', what: 'The housingsupportrides.org domain. Renews yearly. | Contact Johnathan' },
+
+]
+---
+
+
+
+<AdminLayout title="Links" active="links">
+
+<h1 class="font-serif text-3xl font-semibold">Links</h1>
+
+<p class="mt-2 max-w-prose text-sm text-[var(--muted-foreground)]">
+    References and links to all the services that run the website - For IT purposes and documentation - Contact Devan if you require information
+</p>
+
+
+
+
+<ul class=" mt-8 gap-3 grid sm:grid-cols-2">
+
+
+
+
+
+
+    { links.map((l) => (
+
+        <li>
+            <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 hover:border-[var(--primary)]"
+            
+            
+            >
+                <span class="font-semibold"> {l.name}</span>            
+                <span class="mt-1 block text-sm text-[var(--muted-foreground)] "> {l.what}</span>      
+            </a>
+        
+        
+        </li>
+
+
+    ))}
+
+
+</ul>
+
+
+
+</AdminLayout>

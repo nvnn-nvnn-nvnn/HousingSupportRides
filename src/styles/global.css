@@ -2,7 +2,10 @@
 
 /*
  * Housing Support Rides — design system
- * Warm ivory + deep teal, humanist type. Light-only palette (committed).
+ * Warm ivory + brand maroon, humanist type.
+ * Light palette below; dark values follow the visitor's OS setting via the
+ * prefers-color-scheme block after it. Every new color token needs a value in
+ * BOTH blocks (or a deliberate reason to stay the same in dark).
  */
 
 :root {
@@ -20,10 +23,78 @@
   --accent-warm: hsl(24, 82%, 56%);       /* donate / urgency accent */
   --accent-soft: hsl(18, 30%, 90%);       /* pale warm sand wash */
 
+  /* Single-job tokens, so they can differ from the text/brand colors in dark.
+     --primary-band: solid maroon SURFACES with white text on them (Donate and
+       Newsletter bands, avatars, admin buttons). Stays maroon in dark, while
+       --primary (used for maroon TEXT) gets lightened.
+       Literal value on purpose: var(--primary) would pick up the dark override.
+     --footer-*: the footer used to borrow --foreground as its background,
+       which turns near-white in dark. */
+  --primary-band: hsl(359, 73%, 29%);
+  --nav-bg: hsl(0, 0%, 90%);              /* #e5e5e5 */
+  --footer-bg: hsl(0, 10%, 15%);
+  --footer-foreground: hsl(42, 40%, 92%);
+
   --rb-ivory: #fbf8f2;
   --rb-maroon: #7f1416;
   --rb-orange: #ef7c2b;
+  --photo-filter: none;
 }
+
+/* Dark theme: only the tokens that change. Must stay AFTER the :root above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: light dark;
+    --background: hsl(0, 8%, 10%);
+    --foreground: hsl(40, 25%, 92%);
+    --card: hsl(0, 6%, 14%);
+    --muted-foreground: hsl(30, 8%, 68%);
+    --border: hsl(0, 5%, 24%);
+    --accent-soft: hsl(0, 15%, 18%);
+    /* Maroon text is ~1.4:1 on a dark page; the lightened maroon is ~7:1. */
+    --primary: var(--primary-on-dark);
+    --nav-bg: hsl(0, 6%, 13%);
+    --footer-bg: hsl(0, 10%, 7%);
+    --photo-filter: brightness(0.92);
+    
+    /* Unchanged on purpose: --primary-foreground (ivory text on maroon bands),
+       --primary-band, --accent-warm, --footer-foreground. */
+  }
+
+
+  
+
+}
+
+
+/* Dark override */
+
+:root[data-theme="dark"]{
+
+  color-scheme: dark;
+  --background: hsl(0, 8%, 10%);
+  --foreground: hsl(40, 25%, 92%);
+  --card: hsl(0, 6%, 14%);
+  --muted-foreground: hsl(30, 8%, 68%);
+  --border: hsl(0, 5%, 24%);
+  --accent-soft: hsl(0, 15%, 18%);
+  /* Maroon text is ~1.4:1 on a dark page; the lightened maroon is ~7:1. */
+  --primary: var(--primary-on-dark);
+  --nav-bg: hsl(0, 6%, 13%);
+  --footer-bg: hsl(0, 10%, 7%);
+  --photo-filter: brightness(0.92);
+
+
+}
+
+
+main img {
+
+  filter: var(--photo-filter);
+
+}
+
+
 
 /*
  * Map the semantic tokens to Tailwind's color system with `inline` so the
@@ -42,6 +113,10 @@
   --color-card: var(--card);
   --color-accent-warm: var(--accent-warm);
   --color-accent-soft: var(--accent-soft);
+  --color-primary-band: var(--primary-band);
+  --color-nav-bg: var(--nav-bg);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-foreground: var(--footer-foreground);
 
   --color-rb-ivory: var(--rb-ivory);
   --color-rb-teal: var(--rb-teal);
@@ -182,3 +257,6 @@
   border-radius: 4px;
   font-size: 0.9em;
 }
+
+
+/* Images dark-mode dimming */

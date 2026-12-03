@@ -56,6 +56,17 @@ const JOURNAL_IMAGE_URL = '/img/journal/' //      the web address that same fold
 // Help text shown under the upload buttons (used twice below, so it lives here once).
 const RESIZE_NOTE = 'Resize to about 1600px wide (under 500 KB) before uploading — images are not shrunk automatically.'
 
+// ── SETTING 3: Where GALLERY photos are saved (added 2026-12-02) ──
+// Unlike journal photos, these go in src/assets/ (not public/), so Astro
+// resizes and converts them to WebP when the site builds. Admins can upload
+// phone photos as they are.
+// Each photo lands at src/assets/img/gallery/<album>/photos/<n>/image.<ext>.
+// `publicPath` here is NOT a web address: it's the path from the album's
+// YAML file (src/content/gallery/) to that folder, which src/content.config.ts
+// follows to find the image. ⚠️ Change both together, like SETTING 2.
+const GALLERY_IMAGE_DIR = 'src/assets/img/gallery'
+const GALLERY_IMAGE_PATH = '../../assets/img/gallery/'
+
 // ── THE CONFIG ITSELF: everything Keystatic reads ──
 export default config({
   // ── WHERE TO SAVE (storage) ──
@@ -89,8 +100,9 @@ export default config({
   },
 
   // ── WHAT CAN BE EDITED (collections) ──
-  // Each collection = one list in the editor's sidebar. Only "Journal" exists
-  // for now; meetings, FAQ, bios etc. would each be a new collection here.
+  // Each collection = one list in the editor's sidebar: "Journal" (blog posts)
+  // and "Gallery" (photo albums). Meetings, FAQ, bios etc. would each be a new
+  // collection here.
   collections: {
     journal: collection({
       label: 'Journal', //                        sidebar name in the editor
@@ -198,6 +210,74 @@ export default config({
             },
           },
         }),
+      },
+    }),
+
+    // ── GALLERY: photo albums shown on /gallery (added 2026-12-02) ──
+    // One entry = one album (an event). Each album holds a list of photos.
+    // Saved as src/content/gallery/<slug>.yaml. No `format` line: with no
+    // body text, Keystatic saves the whole entry as one YAML data file.
+    // ⚠️ Field names must match the `gallery` collection in src/content.config.ts.
+    // Guide: how-to/gallery-editor.md
+    gallery: collection({
+      label: 'Gallery', //                        sidebar name in the editor
+      slugField: 'title', //                      file name comes from the album title
+      path: 'src/content/gallery/*',
+
+      schema: {
+        // Album name, e.g. "Vang Hmong Pre-New Year 2026".
+        title: fields.slug({
+          name: { label: 'Album title', description: 'The event name, e.g. "Recovery Picnic 2026".' },
+        }),
+
+        // Event date. Newest albums show first on /gallery; their first
+        // photos become the "Highlights".
+        date: fields.date({
+          label: 'Date of the event',
+          defaultValue: { kind: 'today' },
+          validation: { isRequired: true },
+        }),
+
+        // Shown under every photo in this album that has no caption of its own.
+        description: fields.text({
+          label: 'Album description',
+          description: 'One sentence. Shown under each photo that has no caption of its own.',
+          multiline: true,
+        }),
+
+        // The photos. "Add" creates a new row; rows can be dragged to reorder.
+        // The first photos of the newest album are the ones people see first.
+        photos: fields.array(
+          fields.object({
+            image: fields.image({
+              label: 'Photo',
+              description: 'Phone photos are fine: the site shrinks them automatically.',
+              directory: GALLERY_IMAGE_DIR,
+              publicPath: GALLERY_IMAGE_PATH,
+              validation: { isRequired: true },
+            }),
+            // Required: what screen readers announce.
+            alt: fields.text({
+              label: 'Alt text (required)',
+              description: 'Describe the photo for someone who can’t see it, e.g. "Volunteers carrying chairs into a gym".',
+              validation: { length: { min: 1 } },
+            }),
+            title: fields.text({
+              label: 'Photo title (optional)',
+              description: 'Short heading under the photo. Empty = the album title.',
+            }),
+            caption: fields.text({
+              label: 'Caption (optional)',
+              description: 'Empty = the album description.',
+              multiline: true,
+            }),
+          }),
+          {
+            label: 'Photos',
+            // What each row is called in the list: its alt text, if written.
+            itemLabel: (props) => props.fields.alt.value || 'Photo (needs alt text)',
+          },
+        ),
       },
     }),
   },

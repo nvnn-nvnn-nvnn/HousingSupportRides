@@ -404,24 +404,16 @@ export const FIELD_STORIES: {
 /**
  * Photo gallery (/gallery).
  *
- * `file` is the BARE FILENAME of a photo in `src/assets/img/gallery/` — not a
- * path and not a `/public` URL. The page resolves it with `import.meta.glob`
- * so Astro can optimize it (resize + WebP). Drop a new photo in that folder,
- * add an entry here, done. See how-to/images.md.
+ * ✅ Moved into the editor (2026-12-02). Albums and photos now live in
+ * src/content/gallery/*.yaml (one file per album), with the photo files in
+ * src/assets/img/gallery/<album>/photos/<n>/. Admins add photos in Keystatic →
+ * Gallery; developers can bulk-import with `npm run gallery:add`.
+ * See how-to/gallery-editor.md.
  *
- * ⚠️ Most `alt` / `title` / `blurb` values below are PLACEHOLDER. Three entries
- * are real (marked ✓) because they were actually reviewed. Before launch:
- *   1. Confirm photo consent — these show identifiable faces at recovery
- *      events. See notes/todo-next-steps.md.
- *   2. Replace the placeholder text. `alt` is what screen readers announce,
- *      so shipping "Placeholder —" strings is an accessibility failure.
- *   3. Rename the files to something meaningful; IMG_2026… doesn't scale.
- *
- * `date` drives newest-first ordering and the Highlights/Archive split. These
- * are all the import date, not the date each photo was taken — fix per photo.
+ * This type is still the shape GalleryGrid draws, so it stays here.
  */
 export type GalleryPhoto = {
-  /** Bare filename inside src/assets/img/gallery/ */
+  /** Identifier shown if the image is missing (album id + photo number). */
   file: string
   /** Required. What a screen reader announces. */
   alt: string
@@ -429,80 +421,9 @@ export type GalleryPhoto = {
   title: string
   /** Sentence under the title in the grid, and over the photo in the lightbox. */
   blurb: string
-  /** ISO 'YYYY-MM-DD'. Newest first; top HIGHLIGHT_COUNT become Highlights. */
+  /** ISO 'YYYY-MM-DD', the album's date. */
   date: string
 }
-
-const PLACEHOLDER_ALT = 'Recovery Highlights'
-const PLACEHOLDER_BLURB = 'Recovery Highlights'
-
-export const GALLERY_IMAGES: GalleryPhoto[] = [
-  // ✓ reviewed
-  {
-    file: 'cover.jpg',
-    alt: 'September 5th, 2026 - Housing Support Rides Picnic and Recovery Celebration',
-    title: 'Celebrating milestones together',
-    blurb: 'September 5th, 2026 - Housing Support Rides Picnic and Recovery Celebration',
-    date: '2026-09-05',
-  },
-  // ✓ reviewed
-  {
-    file: 'IMG_20260920_024642.jpg',
-    alt: 'Three volunteers posing playfully beside folding tables and stacked chairs in a community room',
-    title: 'Setting up the room',
-    blurb: 'Volunteers setting up (and clowning around) before an event.',
-    date: '2026-09-20',
-  },
-  // ✓ reviewed
-  {
-    file: 'IMG_20260920_024720.jpg',
-    alt: 'A group standing outdoors beside a large "Recovery Is Everywhere" story banner at an outdoor event',
-    title: 'Walk for Recovery',
-    blurb: 'At the Walk for Recovery, beside a banner of personal recovery stories.',
-    date: '2026-09-20',
-  },
-
-  // --- files are real, descriptions are not ---------------------------------
-  // Restored 2026-09-22: photo releases are signed for everyone pictured, so
-  // these are cleared to publish.
-  // ⚠️ STILL OUTSTANDING: every entry below shares the generic PLACEHOLDER_ALT
-  // and PLACEHOLDER_BLURB. That's an accessibility gap, not just unfinished
-  // copy — screen-reader users get nothing useful from ~29 photos. Replace the
-  // alt/title/blurb per photo and move each one up to the "✓ reviewed" group
-  // above as you go. Tracked in notes/todo-next-steps.md § 7.
-  { file: 'IMG_20260920_024632.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024633.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024640.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024645.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024647.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024649.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024653.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024654.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024657.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024659.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024701.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024703.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024705.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024707.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024710.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024711.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024714.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024715.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024716.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024718.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024724.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024726.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024727.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024729.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024730.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024732.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024733.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024735.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-  { file: 'IMG_20260920_024739.jpg', alt: PLACEHOLDER_ALT, title: 'Recovery Highlights', blurb: PLACEHOLDER_BLURB, date: '2026-09-20' },
-]
-
-/** How many of the most recent photos show under "Highlights". */
-export const HIGHLIGHT_COUNT = 6
 
 
 

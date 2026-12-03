@@ -43,7 +43,7 @@ function MediaPlaceholder({ alt, src, hint, className, chip = true, eager }: Med
       title={hint ?? alt}
       className={cn('relative h-full w-full overflow-hidden', className)}
       style={{
-        backgroundColor: 'var(--primary)',
+        backgroundColor: 'var(--primary-band)',
         backgroundImage:
           'radial-gradient(120% 85% at 18% 12%, hsla(42, 60%, 92%, 0.5), transparent 55%),' +
           'radial-gradient(90% 75% at 88% 95%, hsla(0, 55%, 9%, 0.65), transparent 60%),' +

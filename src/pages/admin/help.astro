@@ -1,0 +1,153 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro'
+
+// ⚠️ Required on every admin page. Without it, this page is PUBLIC.
+export const prerender = false
+
+/**
+ * The editor's addresses differ: on your computer Keystatic saves files
+ * locally (/keystatic/...), on the live site it works on a GitHub branch
+ * (/keystatic/branch/main/...). Picking the base here keeps every link right.
+ */
+const editor = import.meta.env.DEV ? '/keystatic' : '/keystatic/branch/main'
+
+/** Everyday tasks. `steps` are shown as a numbered list. */
+const tasks = [
+  {
+    title: 'Write a blog post',
+    href: `${editor}/collection/journal/create`,
+    steps: [
+      'Click the button below. Sign in to Keystatic Cloud if it asks.',
+      'Fill in the title, a short excerpt and a cover photo (resize it first, about 1600px wide).',
+      'Write the post. Tick "Draft" to save it without publishing.',
+      'Click Create (or Save). The site updates by itself in 1–2 minutes.',
+    ],
+  },
+  {
+    title: 'Add photos to the gallery',
+    href: `${editor}/collection/gallery/create`,
+    steps: [
+      'Click the button below. It opens a new album: give it the event name and date.',
+      'Under Photos, click Add, choose the image, and describe it in "Alt text" (required: it is what blind visitors hear). Repeat for each photo.',
+      'Click Create. The photos appear on /gallery in 1–2 minutes.',
+      'Adding to an album that already exists? Edit content → Gallery → open the album → Photos → Add.',
+      'Lots of photos at once? Ask Devan: there is a bulk import for whole folders.',
+    ],
+  },
+  {
+    title: 'Read contact and volunteer messages',
+    href: '/admin/submissions',
+    steps: [
+      'Click the button below. Newest messages are first.',
+      'Use the filter to see only contact messages or only volunteer applications.',
+      'Delete a message once it has been handled, or when someone asks for their data to be removed.',
+    ],
+  },
+  {
+    title: 'Add an admin',
+    href: '/admin/users',
+    steps: [
+      'Admins → Add an admin: their name, email and a temporary password (12+ characters).',
+      'Give them the password by phone or in person, never in the same email.',
+      'They sign in and change it with "Set password".',
+      'To also let them write posts, invite them at keystatic.cloud (team → Members). They must accept the email invite.',
+    ],
+  },
+  {
+    title: 'Reset someone\'s password',
+    href: '/admin/users',
+    steps: [
+      'There is no "forgot password" email. Another admin does it.',
+      'Admins → find their row → Set password. Type a new temporary password.',
+      'Tell them by phone. They sign in and set their own.',
+    ],
+  },
+]
+
+/** When something breaks. */
+const problems = [
+  {
+    what: 'The site is down, or shows an error',
+    fix: 'Vercel → the project → Deployments. If the newest one is red, open the last green one → ⋯ → "Promote to Production" (or Redeploy). Then tell Devan.',
+  },
+  {
+    what: 'A saved post or photo isn\'t showing',
+    fix: 'Wait 2 minutes and refresh. Still missing? Check "Draft" is unticked. Then check Vercel → Deployments for a red build.',
+  },
+  {
+    what: 'The editor won\'t let me save',
+    fix: 'Accept the Keystatic invitation email first (check spam). Gallery albums also refuse to save until every photo has alt text.',
+  },
+  {
+    what: 'I\'m locked out of the admin',
+    fix: 'Wrong password 5 times locks sign-in for 1 minute. Forgot it? Ask another admin to use "Set password" on your row.',
+  },
+  {
+    what: 'A password or login may have leaked',
+    fix: 'Change it right away in that service, and in the password manager. Tell Devan, who will check the site\'s own secret keys in Vercel.',
+  },
+  {
+    what: 'Spam is flooding the forms',
+    fix: 'Delete it under Submissions. Tell Devan: spam protection (a "prove you\'re human" check) can be turned on.',
+  },
+  {
+    what: 'The domain stopped working',
+    fix: 'The domain may have expired. Check Squarespace Domains → renewal. See the Accounts page for who owns it.',
+  },
+]
+---
+
+<AdminLayout title="Help" active="help">
+  <h1 class="font-serif text-3xl font-semibold">Help</h1>
+  <p class="mt-2 max-w-prose text-sm text-[var(--muted-foreground)]">
+    How to do the everyday tasks, and what to do when something goes wrong.
+    Stuck? Contact Devan.
+  </p>
+
+  <h2 class="mt-10 font-serif text-xl font-semibold">Everyday tasks</h2>
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+    {
+      tasks.map((t) => (
+        <section class="flex flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-6">
+          <h3 class="font-serif text-lg font-semibold">{t.title}</h3>
+          <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm">
+            {t.steps.map((s) => <li>{s}</li>)}
+          </ol>
+          <a
+            href={t.href}
+            class="mt-5 self-start rounded-md bg-[var(--primary-band)] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Go →
+          </a>
+        </section>
+      ))
+    }
+  </div>
+
+  <h2 id="emergency" class="mt-12 font-serif text-xl font-semibold">If something goes wrong</h2>
+  <div class="mt-4 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--card)]">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+        <tr>
+          <th class="px-5 py-3 font-semibold">What happens</th>
+          <th class="px-5 py-3 font-semibold">What to do</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border)]">
+        {
+          problems.map((p) => (
+            <tr class="align-top">
+              <td class="px-5 py-4 font-medium">{p.what}</td>
+              <td class="px-5 py-4">{p.fix}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-6 text-sm text-[var(--muted-foreground)]">
+    Service logins are in the shared password manager, never on these pages.
+    Links to every service: <a href="/admin/links" class="text-[var(--primary)] hover:underline">Links</a>.
+  </p>
+</AdminLayout>

@@ -12,6 +12,21 @@ const cards = [
   { label: 'Contact messages', href: '/admin/submissions?form=contact', ...counts.contact },
   { label: 'Volunteer applications', href: '/admin/submissions?form=volunteer', ...counts.volunteer },
 ]
+
+/**
+ * The editor's addresses differ: on your computer Keystatic saves files
+ * locally (/keystatic/...), on the live site it works on a GitHub branch
+ * (/keystatic/branch/main/...).
+ */
+const editor = import.meta.env.DEV ? '/keystatic' : '/keystatic/branch/main'
+
+/** Big buttons for the things admins do most. */
+const actions = [
+  { label: 'Write a post', href: `${editor}/collection/journal/create` },
+  { label: 'Add gallery photos', href: `${editor}/collection/gallery/create` },
+  { label: 'Read messages', href: '/admin/submissions' },
+  { label: 'Help', href: '/admin/help' },
+]
 ---
 
 <AdminLayout title="Dashboard" active="dashboard">
@@ -19,6 +34,23 @@ const cards = [
   <p class="mt-2 text-[var(--muted-foreground)]">
     Signed in as {Astro.locals.user?.name || Astro.locals.user?.email}.
   </p>
+
+  <nav aria-label="Quick actions" class="mt-6 flex flex-wrap gap-3">
+    {
+      actions.map((a, i) => (
+        <a
+          href={a.href}
+          class={`rounded-lg px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-90 ${
+            i === 0
+              ? 'bg-[var(--primary-band)] text-white'
+              : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]'
+          }`}
+        >
+          {a.label}
+        </a>
+      ))
+    }
+  </nav>
 
   <div class="mt-8 grid gap-4 sm:grid-cols-2">
     {
@@ -74,8 +106,8 @@ const cards = [
     >
       <p class="font-serif text-lg font-semibold">Edit site content</p>
       <p class="mt-1 text-sm text-[var(--muted-foreground)]">
-        Blog posts and page content, in Keystatic. In production this also asks
-        for a GitHub login to save changes.
+        Blog posts and gallery albums, in Keystatic. On the live site it asks
+        you to sign in to Keystatic Cloud (accept the email invite first).
       </p>
     </a>
     <a

@@ -1,40 +1,59 @@
 ---
-import type { ImageMetadata } from 'astro'
+import { getCollection } from 'astro:content'
 import { getImage } from 'astro:assets'
 import SiteLayout from '../layouts/SiteLayout.astro'
 import PageHeader from '../components/PageHeader.astro'
 import GalleryGrid from '../components/GalleryGrid.astro'
-import { GALLERY_IMAGES, HIGHLIGHT_COUNT } from '../lib/content'
+import type { GalleryPhoto } from '../lib/content'
 
 /**
- * Photos live in src/assets/ so Astro can optimize them — which means we can't
- * build an import path out of a variable. `import.meta.glob` is the way round
- * that: Vite resolves this literal pattern at build time into a lookup map
- * keyed by path. See how-to/images.md.
+ * Photos come from the `gallery` content collection: one YAML file per album
+ * in src/content/gallery/, edited in Keystatic (see how-to/gallery-editor.md).
+ * Each album's photos live in their own folder,
+ * src/assets/img/gallery/<album>/. `image()` in src/content.config.ts has
+ * already resolved each photo to an optimizable image.
+ *
+ * Each album is its own section on the page (heading, date, description,
+ * photos), newest album first. So "Archive", "Events 2026" etc. are simply
+ * albums with those names. Empty albums are skipped.
  */
-const files = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/img/gallery/*.{jpg,jpeg,png,webp}',
-  { eager: true },
-)
+const dateFmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
-// Newest first — ISO dates sort correctly as plain strings.
-const sorted = [...GALLERY_IMAGES].sort((a, b) => b.date.localeCompare(a.date))
+const albums = (await getCollection('gallery'))
+  .filter((album) => album.data.photos.length > 0)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 
-const photos = await Promise.all(
-  sorted.map(async (photo) => {
-    const img = files[`../assets/img/gallery/${photo.file}`]?.default ?? null
-    // A larger render for the lightbox, so zooming in stays sharp.
-    // `quality` is explicit on purpose: the default is high enough that a
-    // 2000px WebP off a 4000px source can come out BIGGER than the original.
-    const full = img
-      ? await getImage({ src: img, width: 2000, format: 'webp', quality: 72 })
-      : null
-    return { ...photo, img, fullSrc: full?.src ?? '' }
+const sections = await Promise.all(
+  albums.map(async (album) => {
+    const photos = await Promise.all(
+      album.data.photos.map(async (p, i) => {
+        const photo: GalleryPhoto = {
+          file: `${album.id}, photo ${i + 1}`,
+          // Per-photo text wins; otherwise fall back to the album's.
+          alt: p.alt || `${album.data.title}, photo ${i + 1}`,
+          title: p.title || album.data.title,
+          blurb: p.caption || album.data.description,
+          date: album.data.date.toISOString().slice(0, 10),
+        }
+        const img = p.image ?? null
+        // A larger render for the lightbox, so zooming in stays sharp.
+        // `quality` is explicit on purpose: the default is high enough that a
+        // 2000px WebP off a 4000px source can come out BIGGER than the original.
+        const full = img
+          ? await getImage({ src: img, width: 2000, format: 'webp', quality: 72 })
+          : null
+        return { ...photo, img, fullSrc: full?.src ?? '' }
+      }),
+    )
+    return {
+      id: album.id,
+      title: album.data.title,
+      date: dateFmt.format(album.data.date),
+      description: album.data.description,
+      photos,
+    }
   }),
 )
-
-const highlights = photos.slice(0, HIGHLIGHT_COUNT)
-const archive = photos.slice(HIGHLIGHT_COUNT)
 ---
 
 <SiteLayout
@@ -47,24 +66,30 @@ const archive = photos.slice(HIGHLIGHT_COUNT)
     lead="Rides given, keys handed over, milestones celebrated — a look at what this looks like day to day."
   />
 
-  <section class="mx-auto max-w-[1200px] px-5 py-16 md:px-16">
-    <h2 class="font-serif text-2xl font-semibold">Highlights</h2>
-    <div class="mt-6">
-      <GalleryGrid photos={highlights} />
-    </div>
-
+  <div class="mx-auto max-w-[1200px] px-5 py-16 md:px-16">
     {
-      archive.length > 0 && (
-        <>
-          <h2 class="mt-20 font-serif text-2xl font-semibold">Archive</h2>
-          <p class="mt-2 text-[var(--muted-foreground)]">Earlier moments.</p>
-          <div class="mt-6">
-            <GalleryGrid photos={archive} dense />
-          </div>
-        </>
+      sections.length === 0 && (
+        <p class="text-[var(--muted-foreground)]">No photos yet. Check back soon.</p>
       )
     }
-  </section>
+
+    {/* One section per album. Albums with more than 6 photos get the tighter
+        4-across grid so a big album doesn't become a very long scroll. */}
+    {
+      sections.map((s, i) => (
+        <section id={s.id} aria-labelledby={`${s.id}-title`} class:list={[i > 0 && 'mt-20']}>
+          <h2 id={`${s.id}-title`} class="font-serif text-2xl font-semibold">{s.title}</h2>
+          <p class="mt-1 text-sm text-[var(--muted-foreground)]">
+            {s.date} · {s.photos.length} {s.photos.length === 1 ? 'photo' : 'photos'}
+          </p>
+          {s.description && <p class="mt-2 max-w-prose text-[var(--muted-foreground)]">{s.description}</p>}
+          <div class="mt-6">
+            <GalleryGrid photos={s.photos} dense={s.photos.length > 6} />
+          </div>
+        </section>
+      ))
+    }
+  </div>
 
   {/*
     Lightbox — native <dialog> gives us Esc-to-close and focus trapping free.
@@ -171,7 +196,7 @@ const archive = photos.slice(HIGHLIGHT_COUNT)
 
     // ---- navigation state --------------------------------------------------
 
-    /** Every tile across both grids, in DOM order: Highlights then Archive. */
+    /** Every tile across every album, in DOM order (newest album first). */
     const tiles = [...document.querySelectorAll<HTMLButtonElement>('[data-lightbox]')]
     /** Index of the photo currently in the dialog. */
     let current = 0

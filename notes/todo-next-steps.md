@@ -8,6 +8,17 @@
 
 ## 🚀 Launch punch list (current priority)
 
+> **Priority order after the admin launch (2026-11-26):**
+> 1. 🚨 Newsletter shows a fake "you're subscribed" (§ 3): wire it or remove it.
+> 2. 🚨 Invented numbers stated as fact: `IMPACT_STATS`, `BUDGET_SEGMENTS`,
+>    two `// CONFIRM` FAQ answers, 501(c)(3)/EIN claim (§ 5).
+> 3. Spam protection on the forms (punch list #4).
+> 4. Donations: Givebutter, or switch to Zeffy (punch list #2).
+> 5. Privacy Policy + transparency links that go to `#` (§ 4).
+> 6. 29 gallery photos with placeholder alt text (punch list #7).
+> 7. Hero `cover.jpg` is 2 MB (§ 1). Then: Mileage claim, mosaic captions,
+>    second blog post, `/history` timeline, logo vs. maroon palette.
+
 Domain purchased (Squarespace registrar) and a Givebutter account started, but
 **not yet ready to go live.** Remaining before launch, in the order the user
 gave:
@@ -64,7 +75,21 @@ gave:
          renders only when `archive.length > 0`, and with `HIGHLIGHT_COUNT = 6`
          that means **it silently disappears whenever 6 or fewer photos are
          active** — no error, no empty state, just a missing section.
-   - [ ] 🚨 **Placeholder `alt` text — now shipping.** Only the 3 entries marked
+   - [x] **Gallery is in the editor (2026-12-02):** albums in Keystatic +
+         `npm run gallery:add` for whole folders. See
+         [../how-to/gallery-editor.md](../how-to/gallery-editor.md).
+   - [x] **One section per album (2026-12-02).** Highlights/Archive is gone;
+         each album (own folder, `src/assets/img/gallery/<album>/`) is its own
+         section on `/gallery`, newest date first. The Archive "silently
+         disappears" problem above no longer applies.
+   - [ ] **A page per album** (`/gallery/<slug>`, with `/gallery` as album
+         cards). Devan is building it: [../how-to/gallery-album-pages-exercises.md](../how-to/gallery-album-pages-exercises.md).
+   - [ ] Decide the albums: e.g. split the 31-photo *Recovery Highlights* into
+         smaller albums (an *Archive* with an old date, one per event).
+   - [ ] 🚨 **Placeholder `alt` text — now shipping.** *(Update 2026-12-02: the
+         photos are now in the "Recovery Highlights" album with empty alt text;
+         write it in Keystatic → Gallery. The rest of this note is history.)*
+         Only the 3 entries marked
          `// ✓ reviewed` in `GALLERY_IMAGES` have real alt/title/blurb; the other
          **29 share the generic `PLACEHOLDER_ALT`/`PLACEHOLDER_BLURB`**. This is
          an **accessibility** gap, not unfinished copy — screen-reader users get
@@ -102,8 +127,14 @@ Full reasoning + how-to: [../how-to/images.md](../how-to/images.md).
       (`INVOLVEMENT` in `content.ts`) and on `/volunteer`, but
       `become-a-driver.astro` says reimbursement isn't confirmed. Confirm it
       with the Executive Director, or remove the sentence from both.
-- [ ] 📘 **Dark mode** (learning project, user is building it). Follow
+- [x] **Dark mode from the system setting** (Exercises 1–2), done 2026-12-02.
+      Still to do: walk every page in dark and light at 1280px and 390px
+      (navbar logo on the dark bar, Emergency Notice on `/contact`).
+- [ ] 📘 **Dark mode toggle** (learning project, user is building it):
+      Exercises 3–7 of
       [../how-to/dark-mode-exercises.md](../how-to/dark-mode-exercises.md).
+      Also trap E: tidy up `color-scheme` in `global.css` (user is doing it),
+      and trap H: `--rb-teal` is mapped in `@theme` but never defined.
 - [ ] 3 field-story images (`FIELD_STORIES[].image` in `content.ts`) — still
       the maroon gradient placeholder. See [../how-to/editing-the-site.md](../how-to/editing-the-site.md).
 - [ ] Blog post cover images (`cover` frontmatter / Keystatic field) — placeholder.
@@ -256,9 +287,22 @@ Done and tested locally (28 end-to-end checks plus a CSRF check):
 - [x] Contact + volunteer forms save a copy after the email succeeds
 - [x] Database-backed rate limits on sign-in and on the public submit endpoint
 - [x] Verified no admin page builds as static HTML (the prerender trap)
+- [x] Links, Accounts and Help pages + Dashboard quick actions (2026-12-02)
+- [x] Accounts page owners filled in (2026-12-02): Squarespace + Givebutter →
+      Johnathan; Vercel, GitHub, Turso, Keystatic Cloud, Web3Forms → Devan.
+- [ ] **Still to fill in on Accounts:** the Vercel plan and the **domain renewal
+      date**.
+- [ ] Set up a **shared password manager** (Bitwarden / 1Password) under the
+      organization email, then change the Links page heading that says
+      "credentials are provided below". No passwords in code.
+- [ ] Unread-messages badge on the Dashboard (needs a "read" column first).
+
+✅ **Live (2026-11-24/25):** admin sign-in works on the live site, admins are
+invited, and Keystatic Cloud is on (`hsr-admin/housingsupportrides`). Posts
+are already being saved from the live editor.
 
 Before it works on the live site:
-- [ ] 🚨 **Create a Turso database and set 4 env vars in Vercel**
+- [x] 🚨 **Create a Turso database and set 4 env vars in Vercel**
       (`DATABASE_URL`, `DATABASE_AUTH_TOKEN`, `BETTER_AUTH_SECRET`,
       `BETTER_AUTH_URL`), run `npm run db:migrate` + `npm run admin:create`
       against production, redeploy. Steps in admin-dashboard.md. Until then
@@ -275,7 +319,7 @@ Decisions still open (policy, not code):
       them automatically. Decide a period.
 - [ ] **Deletion requests** — data now lives in three places: dashboard,
       Web3Forms email, inbox.
-- [ ] **Keystatic Cloud: create the project** at keystatic.cloud, connect the
+- [x] **Keystatic Cloud: create the project** (done 2026-11-24) at keystatic.cloud, connect the
       repo, paste `team/project` into `KEYSTATIC_CLOUD_PROJECT` in
       `keystatic.config.tsx`, invite staff. Code is ready (2026-11-08); until
       then production stays in GitHub mode. Steps: how-to/keystatic-cloud.md.

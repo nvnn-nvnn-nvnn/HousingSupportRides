@@ -1,5 +1,12 @@
 # How a Photo Reaches the Screen
 
+> ⚠️ **Out of date (2026-12-02).** Photos now come from Keystatic albums
+> (`src/content/gallery/*.yaml`, photos in `src/assets/img/gallery/<album>/`),
+> not `GALLERY_IMAGES` + `import.meta.glob`, and the page shows **one section
+> per album** instead of Highlights/Archive (`HIGHLIGHT_COUNT` is removed).
+> Current version: [../how-to/gallery-editor.md](../how-to/gallery-editor.md) →
+> "How it works". The image optimization and lightbox parts below still apply.
+
 The full chain, from a filename in `content.ts` to a zoomable image in the
 lightbox. Read this before changing anything in the gallery — most of the
 non-obvious decisions in that code only make sense once you can see the whole

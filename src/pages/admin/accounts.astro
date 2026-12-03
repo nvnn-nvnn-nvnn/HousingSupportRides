@@ -1,0 +1,74 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro'
+
+// ⚠️ Required on every admin page. Without it, this page is PUBLIC.
+export const prerender = false
+
+/**
+ * Who owns each service, what plan it's on, and when it renews.
+ * Edit this list as things change. "Fill in" marks what nobody has checked yet.
+ *
+ * ⚠️ Never put a password here: anyone signed in can see this page, and the
+ * file is on GitHub. Logins belong in the shared password manager.
+ */
+const FILL_IN = 'Fill in'
+
+const accounts = [
+  { service: 'Squarespace Domains', what: 'housingsupportrides.org', owner: 'Johnathan', plan: 'Paid yearly', renews: FILL_IN, critical: true },
+  { service: 'Vercel', what: 'Hosting', owner: 'Devan', plan: FILL_IN, renews: '—', critical: true },
+  { service: 'GitHub', what: 'The site\'s code', owner: 'Devan', plan: 'Free', renews: '—', critical: true },
+  { service: 'Turso', what: 'Admin accounts and form messages', owner: 'Devan', plan: 'Free', renews: '—', critical: true },
+  { service: 'Keystatic Cloud', what: 'Post and gallery editing', owner: 'Devan', plan: 'Free (3 people)', renews: '—', critical: false },
+  { service: 'Web3Forms', what: 'Form emails', owner: 'Devan', plan: 'Free', renews: '—', critical: false },
+  { service: 'Givebutter', what: 'Donations', owner: 'Johnathan', plan: 'Free', renews: '—', critical: false },
+]
+---
+
+<AdminLayout title="Accounts" active="accounts">
+  <h1 class="font-serif text-3xl font-semibold">Accounts</h1>
+  <p class="mt-2 max-w-prose text-sm text-[var(--muted-foreground)]">
+    Who owns each service and when it renews. If a <strong>critical</strong>
+    one lapses, the whole site goes down. Every account should be owned by the
+    organization's email, not one person's, so nobody gets locked out when
+    someone leaves.
+  </p>
+
+  <div class="mt-8 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--card)]">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+        <tr>
+          <th class="px-5 py-3 font-semibold">Service</th>
+          <th class="px-5 py-3 font-semibold">Owner (ask them)</th>
+          <th class="px-5 py-3 font-semibold">Plan</th>
+          <th class="px-5 py-3 font-semibold">Renews</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border)]">
+        {
+          accounts.map((a) => (
+            <tr class="align-top">
+              <td class="px-5 py-4">
+                <span class="font-medium">{a.service}</span>
+                {a.critical && (
+                  <span class="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800">
+                    critical
+                  </span>
+                )}
+                <span class="block text-[var(--muted-foreground)]">{a.what}</span>
+              </td>
+              {[a.owner, a.plan, a.renews].map((v) => (
+                <td class={`px-5 py-4 ${v === FILL_IN ? 'italic text-amber-700' : ''}`}>{v}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-6 text-sm text-[var(--muted-foreground)]">
+    To update this page, edit <code>src/pages/admin/accounts.astro</code>.
+    Logins are in the shared password manager. Links to each service:
+    <a href="/admin/links" class="text-[var(--primary)] hover:underline">Links</a>.
+  </p>
+</AdminLayout>

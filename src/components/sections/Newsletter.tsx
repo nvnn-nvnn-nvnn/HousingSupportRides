@@ -8,7 +8,7 @@ function Newsletter() {
   const [submitted, setSubmitted] = useState(false)
 
   return (
-    <section className="bg-[var(--primary)] py-20 text-[var(--primary-foreground)]">
+    <section className="bg-[var(--primary-band)] py-20 text-[var(--primary-foreground)]">
       <div className="mx-auto max-w-3xl px-5 text-center md:px-8">
         <FadeUp>
           <h2 className="font-serif font-semibold" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.15, color: '#fff' }}>

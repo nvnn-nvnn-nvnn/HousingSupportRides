@@ -64,6 +64,7 @@ Nov 2026   Ownership       Admin sign-in, blog editor, photos everywhere, domain
 | 2026-11-18 | **Domain confirmed live:** `www.housingsupportrides.org`. Admin pages removed from the sitemap. 📘 Learning section + dark mode project. |
 | 2026-11-23 | Pushed: photos, forms, domain fixes. Learning guide: storing forms + admin API routes. |
 | 2026-11-24 | Plain-English answers documented. **Admin launch, Phase 1 started:** Turso database created, secret key made. **Keystatic Cloud turned on** (`hsr-admin/housingsupportrides`, commit f6b65b1). GitHub repo found to have moved to `nvnn-nvnn-nvnn/HousingSupportRides`. |
+| 2026-12-02 | **Dark mode** follows the visitor's system setting (no toggle yet). Gallery shows one section per album. |
 
 ---
 
@@ -89,4 +90,4 @@ Tick the date in when each phase is done.
 - Real captions for the photo mosaic; confirm "Mileage is covered".
 - Newsletter isn't connected yet (it shows a false confirmation).
 - Spam protection for the forms (Turnstile).
-- 📘 Dark mode, a learning project the user is building.
+- 📘 Dark mode toggle, a learning project the user is building (system dark mode is done).

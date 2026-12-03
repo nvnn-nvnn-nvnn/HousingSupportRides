@@ -84,7 +84,7 @@ HousingSupportRides/
     │
     └── components/
         ├── PageHeader.astro    # shared eyebrow+title+lead header for standalone pages
-        ├── GalleryGrid.astro   # /gallery tiles (used twice: Highlights + Archive)
+        ├── GalleryGrid.astro   # /gallery tiles (used once per album)
         ├── layout/  Navbar.tsx (island) · Footer.tsx (static) · Header.tsx (⚠️ empty, unused — safe to delete)
         ├── common/  Eyebrow · FadeUp · MediaPlaceholder
         ├── ui/      Button.tsx

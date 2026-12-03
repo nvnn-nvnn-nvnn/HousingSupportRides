@@ -12,7 +12,7 @@ import '../styles/global.css'
 interface Props {
   title: string
   /** Highlights the matching nav link. */
-  active?: 'dashboard' | 'submissions' | 'users'
+  active?: 'dashboard' | 'submissions' | 'users' | 'links' | 'accounts' | 'help'
 }
 
 const { title, active } = Astro.props
@@ -22,6 +22,9 @@ const nav = [
   { key: 'dashboard', label: 'Dashboard', href: '/admin' },
   { key: 'submissions', label: 'Submissions', href: '/admin/submissions' },
   { key: 'users', label: 'Admins', href: '/admin/users' },
+  { key: 'links', label: 'Links', href: '/admin/links' },
+  { key: 'accounts', label: 'Accounts', href: '/admin/accounts' },
+  { key: 'help', label: 'Help', href: '/admin/help' },
 ] as const
 ---
 
@@ -51,7 +54,7 @@ const nav = [
                     aria-current={active === item.key ? 'page' : undefined}
                     class={`rounded-md px-3 py-1.5 font-medium transition-colors ${
                       active === item.key
-                        ? 'bg-[var(--primary)] text-white'
+                        ? 'bg-[var(--primary-band)] text-white'
                         : 'text-[var(--foreground)] hover:bg-[var(--accent-soft)]'
                     }`}
                   >

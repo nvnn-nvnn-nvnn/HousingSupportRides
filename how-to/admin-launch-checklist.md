@@ -177,9 +177,11 @@ Detailed guide: [keystatic-cloud.md](./keystatic-cloud.md), Steps 1–5.
         (photos, and **resize before uploading**)
 - [ ] Tell them what they **can** and **can't** edit yet:
       - ✅ Blog posts (write, edit, add photos, publish)
+      - ✅ Gallery photos: albums in the editor (added 2026-12-02,
+        [gallery-editor.md](./gallery-editor.md))
       - ✅ Read and delete form messages, add and remove admins
       - ❌ Meetings, FAQ, leadership bios, homepage text, and other site
-        photos. These still need a developer until they're moved into the
+        photos (headers, mosaic). These still need a developer until they're moved into the
         editor.
 
 ---

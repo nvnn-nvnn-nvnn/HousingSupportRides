@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
 import Button from '../ui/Button'
 import { NAV_LINKS } from '../../lib/content'
 import { cn } from '../../lib/utils'
@@ -21,6 +21,89 @@ function Wordmark() {
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+
+
+  // light mode dark mode toggle
+  const [theme, setTheme] = useState< 'light' | 'dark' | null>(null)
+
+  // We firstly need to set the theme toggle with useState, we use a string rather than true or false because data-theme  within the css,and localStorage within browser storage are strings
+
+
+
+
+
+  useEffect( () => {
+
+    if ( document.documentElement.dataset.theme) {
+
+      const currentTheme = document.documentElement.dataset.theme;
+
+      setTheme(currentTheme ==='dark' ? 'dark' : 'light');
+    
+    } else{ 
+
+      const isDarkMode= window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      setTheme(isDarkMode ? 'dark' : 'light');
+
+    }
+
+
+
+  },[])
+
+
+
+
+
+
+
+  const toggleTheme = () => {
+
+    const next = theme === 'light' ? 'dark' : 'light';
+    // We need to identify the opposite of each state. If the state is light, we set the next state to dark, and vice versa. 
+    // This is because we are toggling between the two states.
+
+
+
+    document.documentElement.dataset.theme = next;
+
+
+    // We set the data-theme attribute on the document element to the next state,
+    // which is the opposite of the current state. 
+    // This is because we are toggling between the two states.
+
+
+    try {
+
+      localStorage.setItem('theme', next);
+
+    } catch {
+
+
+    }
+
+    // We use a try catch blog to set the localStorage item to the next state 
+    // because private browsing mode can cause an 
+    // error when trying to set localStorage.
+    // Line 39 already changed the page colors, but React doesn't know about that. 
+    // This updates the button itself (text/icon)."
+
+      
+    setTheme(next);
+
+    // We set the state to the next state, 
+    // which is the opposite of the current state.
+
+
+  }
+
+
+
+
+
+
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -43,8 +126,8 @@ function Navbar() {
         className={cn(
           'sticky top-0 z-40 h-[88px] md:h-[100px] w-full transition-shadow',
           scrolled
-            ? 'border-b border-[var(--border)] bg-[#e5e5e5]/80 backdrop-blur-md'
-            : 'border-b border-transparent bg-[#e5e5e5]',
+            ? 'border-b border-[var(--border)] bg-[var(--nav-bg)]/80 backdrop-blur-md'
+            : 'border-b border-transparent bg-[var(--nav-bg)]',
         )}
       >
         <nav className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-5 md:px-16">
@@ -68,12 +151,34 @@ function Navbar() {
             <Button href="/#donate" size="sm" className="px-4 sm:px-5">
               Donate
             </Button>
+
+            {/* <Button type="button" onClick={toggleTheme} size="lg" className="mt-4 w-full">
+              {theme === 'dark' ? <Sun /> : <Moon /> ? null: <Sun />}
+            </Button> */}
+
+
+            <button
+            
+              type="button"
+              aria-label={ (theme && theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')}
+              aria-expanded={open}
+              onClick={() => toggleTheme()}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
+            >
+              {/* {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />} */}
+              { (theme && theme === 'dark' 
+                ? <Sun aria-hidden="true" className="h-6 w-6" />
+                : <Moon aria-hidden="true" className="h-6 w-6" />)}
+
+
+
+            </button>
             <button
               type="button"
               aria-label="Open menu"
               aria-expanded={open}
               onClick={() => setOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--foreground)] hover:bg-black/5 lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--foreground)] hover:bg-[var(--foreground)]/5 lg:hidden"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -90,7 +195,7 @@ function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#e5e5e5] px-5 lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--nav-bg)] px-5 lg:hidden"
           >
             <div className="flex h-[88px] md:h-[100px] shrink-0 items-center justify-between">
               <Wordmark />
@@ -98,7 +203,7 @@ function Navbar() {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--foreground)] hover:bg-black/5"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--foreground)] hover:bg-[var(--foreground)]/5"
               >
                 <X className="h-6 w-6" />
               </button>
@@ -127,6 +232,7 @@ function Navbar() {
               <Button href="/#donate" size="lg" className="w-full" onClick={() => setOpen(false)}>
                 Donate
               </Button>
+         
             </div>
           </motion.div>
         )}

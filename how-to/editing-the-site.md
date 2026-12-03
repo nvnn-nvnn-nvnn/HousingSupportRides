@@ -33,9 +33,16 @@ isn't sourced yet.
 
 ## Change brand colors or fonts
 **[`src/styles/global.css`](../src/styles/global.css)** — the `:root` block
-defines every color token (ivory / teal / orange) and the fonts. Change a value
+defines every color token (ivory / maroon / orange) and the fonts. Change a value
 there and it updates everywhere, because components reference the tokens (e.g.
 `var(--primary)`), not hardcoded hexes.
+
+**Every color has a light and a dark value.** The dark values live in the
+`@media (prefers-color-scheme: dark)` block right after `:root`. When you add
+or change a token, update both blocks (or leave it out of the dark block on
+purpose). Use `--primary` for maroon *text* and `--primary-band` for solid
+maroon *backgrounds* with white text: in dark mode `--primary` turns light.
+Avoid hard-coded colors like `#e5e5e5` in components: they won't switch.
 
 ## Add a landing-page section
 1. Create a React component in `src/components/sections/YourSection.tsx`

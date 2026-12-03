@@ -12,7 +12,7 @@ const INVOLVE_LINKS = ['Volunteer', 'Become a Driver', 'Give Monthly', 'Partner 
 
 function Footer() {
   return (
-    <footer className="bg-[var(--foreground)] text-[hsl(42,40%,92%)]">
+    <footer className="bg-[var(--footer-bg)] text-[var(--footer-foreground)]">
       <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand + mission */}

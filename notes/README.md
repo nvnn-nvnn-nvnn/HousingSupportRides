@@ -27,12 +27,13 @@ Start here, then read the companion docs:
 | Doc | What it covers |
 | --- | --- |
 | [admin-system.md](./admin-system.md) | How admin sign-in works end to end — sessions, the middleware gate, where submissions go, and the security upgrade |
-| [gallery-pipeline.md](./gallery-pipeline.md) | How a gallery photo gets from a filename in `content.ts` to the lightbox |
+| [gallery-pipeline.md](./gallery-pipeline.md) | How a gallery photo gets to the lightbox (⚠️ partly out of date: photos are now Keystatic albums, one section per album; current version in [../how-to/gallery-editor.md](../how-to/gallery-editor.md)) |
 | [mission-and-programs.md](./mission-and-programs.md) | **The official program description, verbatim** — source of truth for every mission/program claim on the site |
 | [folder-structure.md](./folder-structure.md) | Where every file lives and why |
 | [component-responsibilities.md](./component-responsibilities.md) | What each section/component does |
 | [todo-next-steps.md](./todo-next-steps.md) | Placeholders + what still needs wiring |
 | [blog-cms-plan.md](./blog-cms-plan.md) | Blog/journalism decision record — why Astro + Keystatic |
+| [organization-summary-for-grants.md](./organization-summary-for-grants.md) | **Who HSR is, for grant research:** programs, who it serves, values, what's unconfirmed, grant areas that fit, what to gather |
 | [timeline.md](./timeline.md) | **One-page project history**, month by month, plus admin launch progress |
 | [CHANGELOG.md](./CHANGELOG.md) | Running log of what changed and when |
 
